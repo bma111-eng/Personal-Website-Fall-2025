@@ -1,0 +1,468 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* border: 2px solid var(--color-accent-strong); */
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+:root{
+    /* Core palette for minimalistic resume theme (updated per user) */
+    --color-bg: #0C0C0C;           /* Base dark background (user requested) */
+    --color-bg-variant: #151515;   /* Slightly lighter variant for surfaces */
+    --color-accent: #F2FF5B;       /* Accent (user requested) */
+    --color-accent-strong: #E6F84E;/* Slightly stronger/muted accent */
+    --hero-overlay: #0c0c0cee; /* overlay used over hero image (dark theme) */
+    --color-text: #FFFFFF;         /* Primary text (white) */
+    --color-muted: rgba(255,255,255,0.84);
+    --color-on-accent: #0C0C0C;    /* Dark text to use on yellow accents (accessible) */
+
+
+    --fs-xl: 5rem;
+    --fs-600: 1.5rem;
+    --fs-500: 1.25rem;
+    --fs-400: 1rem;
+    --fs-300: 0.875rem;
+}
+
+@media (min-width: 40em){
+    :root{
+        --fs-xl: 7.5rem;
+        --fs-600: 2.25rem;
+        --fs-500: 1.75rem;
+        --fs-400: 1.125rem;
+        --fs-300: 1rem;
+    }
+}
+
+/* Light mode variables: set these by adding `data-theme="light"` on the root element
+   (e.g. <html data-theme="light">). These only define variables and do not change
+   any existing element styles. */
+:root[data-theme="light"]{
+    --color-bg: #ece8e8;           /* page background */
+    --color-bg-variant: #F5F6F7;   /* surfaces */
+    --color-accent: #018790;       /* accent (kept same as requested) */
+    --color-accent-strong: #005461;/* stronger/muted accent */
+    --hero-overlay: rgba(255,255,255,0.55); /* lighter overlay for light theme */
+    --color-text: #0C0C0C;         /* dark text for light backgrounds */
+    --color-muted: rgba(12,12,12,0.65);
+    --color-on-accent: #ffffff;    /* text placed on accent */
+}
+
+body{
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    line-height: 1.35;
+    font-size: var(--fs-400);
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-accent);
+    box-shadow: 2.6px 0px 10.4px var(--color-accent);
+    padding: 0 1rem;
+}
+
+header h1{
+    font-size: var(--fs-600);
+}
+
+.external-links{
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    color: var(--color-accent);
+    font-size: var(--fs-600);
+}
+
+header a:visited{
+    color: var(--color-accent);
+}
+
+nav{
+    display: flex;
+    justify-content: flex-end;
+    margin: 1rem;
+    block-size: auto;
+}
+nav ul{
+    display: flex;
+    align-self: flex-end;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a, nav a:visited{
+    text-decoration: none;
+    font-size: var(--fs-500);
+    color: var(--color-muted);
+}
+
+nav a:hover{
+    text-decoration: none;
+    font-size: var(--fs-500);
+    text-shadow: 2.6px 0px 10.4px var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-color: var(--color-text);
+}
+.container{
+    display: flex;
+    flex-direction: column;
+}
+
+.hero{
+    height: 70vh;
+    padding: 2rem;
+    background-image: url('Images/hero-bg.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Improve text contrast by adding a semi-transparent overlay above the background image. */
+.hero{
+    position: relative;
+    background-position: center center;
+}
+
+.hero::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--hero-overlay); /* theme-aware overlay */
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero > *{
+    position: relative;
+    z-index: 2; /* ensure text and buttons sit above the overlay */
+}
+
+.hero h2{
+    color: var(--color-muted);
+    font-size: var(--fs-500);
+}
+
+.hero .name{
+    font-size: var(--fs-xl);
+    color: var(--color-accent);
+    text-shadow: 2.6px 0px 10.4px var(--color-accent);
+}
+.hero h3{
+    font-size: var(--fs-500);
+    margin-bottom: 1rem;
+}
+
+.hero .quick-about{
+    margin-bottom: 1rem;
+}
+
+/* On large screens, add more left padding to hero content so it's not pushed to the edge */
+@media (min-width: 1024px){
+    .hero{
+        padding-left: 8rem; /* increase left padding on wide screens */
+    }
+}
+
+.cta-button{
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    padding: .5rem 1rem;
+    text-decoration: none;
+    border: 2px solid var(--color-accent);
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: var(--fs-500);
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+}
+
+.learn-more{
+    background-color: transparent;
+    color: var(--color-accent);
+    padding: .5rem 1rem;
+    text-decoration: none;
+    border: 2px solid var(--color-accent);
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: var(--fs-500);
+}
+
+button:hover{
+    box-shadow: 2.6px 0px 10.4px var(--color-accent);
+    cursor: pointer;
+}
+
+button a{
+    text-decoration: none;
+    color: inherit;
+}
+
+.about{
+    display: flex;
+    justify-content: space-evenly;
+    background-color: var(--color-bg-variant);
+}
+
+.about .text{
+    max-width: 655px;
+    padding-right: .5rem;
+}
+.about .pfp img{
+    aspect-ratio: 1/1;
+   border-radius: 50%;
+   border: 5px solid var(--color-accent);
+   box-shadow: 2.6px 0px 10.4px var(--color-accent);
+   max-width: 400px;
+}
+
+/* Scale down image when text would take up less than half the screen */
+@media (max-width: 60em){
+    .about .pfp img{
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 48em){
+    .about{
+        flex-direction: column;
+        align-items: center;
+    }
+    .about .text{
+        max-width: 100%;
+        padding-bottom: 1rem;
+    }
+    .about .pfp img{
+        max-width: 180px;
+    }
+}
+
+.about h2{
+    font-size: var(--fs-600);
+    margin-bottom: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-color: var(--color-accent);
+}
+
+.interest{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+
+.interest h2{
+    font-size: var(--fs-600);
+    margin-bottom: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-color: var(--color-accent);
+}
+
+.interest p{
+    max-width: 800px;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.section{
+    padding: 2rem;
+    /* margin: 1rem; */
+}
+
+.card-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+    margin: 1rem;
+}
+
+.card {
+    background-color: var(--color-accent-strong);              /* white card background */
+    border-radius: 15px;
+    overflow: hidden;                    /* ensures rounded image corners */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    width: 100%;                         /* responsive */
+    margin-top: 1em;
+    max-width: 280px;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;                   /* ensures a clean crop */
+    display: block;
+}
+
+.card h3,
+.card p {
+    padding: 0 1rem;
+    color: var(--color-on-accent);
+}
+
+.card h3 {
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.card p {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px var(--color-accent-strong);
+    transition: 0.2s ease;
+}
+
+.card-grid{
+    display: flex;
+    justify-self: center;
+    flex-wrap: wrap;
+    gap: 1em;
+}
+
+footer{
+    text-align: center;
+    padding: 1rem;
+    background-color: var(--color-bg-variant);
+    color: var(--color-muted);
+    border-top: 2px solid var(--color-accent);
+    box-shadow: 2.6px 0px 10.4px var(--color-accent);
+}
+
+/* ---------------------------------------------------------------------------
+contact page styles 
+---------------------------------------------------------------------------*/
+
+.contact {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+/* Title */
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 60px;
+}
+
+/* Contact Info */
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin-bottom: 70px;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  max-width: 220px;
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  background: var(--color-accent-strong);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+  color: var(--color-on-accent);
+  font-size: 1.1rem;
+}
+
+.info-item h3 {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  color: var(--color-accent-strong);
+}
+
+.info-item p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* Form */
+.form-wrapper {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.form-wrapper h2 {
+  margin-bottom: 30px;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: var(--color-bg-variant);
+  border: none;
+  padding: 14px 16px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  border-radius: 4px;
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 140px;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--color-muted);
+}
+
+.contact-form button {
+  margin-top: 10px;
+  background:var(--color-accent-strong);
+  border: none;
+  padding: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 4px;
+  color: var(--color-on-accent);
+  transition: background 0.25s ease;
+}
+
+.contact-form button:hover {
+  background: var(--color-accent-strong);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-info {
+    gap: 40px;
+  }
+}

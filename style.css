@@ -1,0 +1,247 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* border: 2px solid var(--color-accent-strong); */
+}
+
+:root{
+    /* Core palette for minimalistic resume theme (updated per user) */
+    --color-bg: #0C0C0C;           /* Base dark background (user requested) */
+    --color-bg-variant: #151515;   /* Slightly lighter variant for surfaces */
+    --color-accent: #F2FF5B;       /* Accent (user requested) */
+    --color-accent-strong: #E6F84E;/* Slightly stronger/muted accent */
+    --color-accent-desaturated: #8B8B4D; /* Darker desaturated version of accent */
+    --color-text: #FFFFFF;         /* Primary text (white) */
+    --color-muted: rgba(255,255,255,0.84);
+    --color-on-accent: #0C0C0C;    /* Dark text to use on yellow accents (accessible) */
+
+
+    --fs-xl: 5rem;
+    --fs-600: 1.5rem;
+    --fs-500: 1.25rem;
+    --fs-400: 1rem;
+    --fs-300: 0.875rem;
+}
+
+@media (min-width: 40em){
+    :root{
+        --fs-xl: 7.5rem;
+        --fs-600: 2.25rem;
+        --fs-500: 1.75rem;
+        --fs-400: 1.125rem;
+        --fs-300: 1rem;
+    }
+}
+
+/* Light mode variables: set these by adding `data-theme="light"` on the root element
+   (e.g. <html data-theme="light">). These only define variables and do not change
+   any existing element styles. */
+:root[data-theme="light"]{
+    --color-bg: #ece8e8;           /* page background */
+    --color-bg-variant: #F5F6F7;   /* surfaces */
+    --color-accent: #018790;       /* accent (kept same as requested) */
+    --color-accent-strong: #005461;/* stronger/muted accent */
+    --color-accent-desaturated: #004D57; /* Darker desaturated version of accent */
+    --color-text: #0C0C0C;         /* dark text for light backgrounds */
+    --color-muted: rgba(12,12,12,0.65);
+    --color-on-accent: #ffffff;    /* text placed on accent */
+}
+
+.container {
+    margin: 5%;
+}
+
+.container > *{
+}
+
+body{
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    line-height: 1.35;
+    font-size: var(--fs-400);
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-accent);
+    box-shadow: 2.6px 0px 10.4px var(--color-accent);
+}
+
+header h1{
+    font-size: var(--fs-600);
+}
+
+.external-links{
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    color: var(--color-accent);
+    font-size: var(--fs-600);
+}
+
+header a:visited{
+    color: var(--color-accent);
+}
+
+nav{
+    display: flex;
+    justify-content: flex-end;
+    margin: 1rem;
+}
+nav ul{
+    display: flex;
+    align-self: flex-end;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a, nav a:visited{
+    text-decoration: none;
+    font-size: var(--fs-500);
+    color: var(--color-muted);
+}
+
+nav a:hover{
+    text-decoration: none;
+    font-size: var(--fs-500);
+    text-shadow: 2.6px 0px 10.4px var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-color: var(--color-text);
+}
+
+.hero{
+    padding: 15px;
+    height: 70vh;
+}
+.hero h2{
+    color: var(--color-muted);
+    font-size: var(--fs-500);
+}
+
+.hero .name{
+    font-size: var(--fs-xl);
+    color: var(--color-accent);
+    text-shadow: 2.6px 0px 10.4px var(--color-accent);
+}
+.hero .quick-about{
+    margin-bottom: 1rem;
+}
+
+.cta-button{
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    padding: .5rem 1rem;
+    text-decoration: none;
+    border: 2px solid var(--color-accent);
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: var(--fs-500);
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+}
+
+.learn-more{
+    background-color: transparent;
+    color: var(--color-accent);
+    padding: .5rem 1rem;
+    text-decoration: none;
+    border: 2px solid var(--color-accent);
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: var(--fs-500);
+}
+
+button:hover{
+    box-shadow: 2.6px 0px 10.4px var(--color-accent);
+    cursor: pointer;
+}
+
+/* .about > *{
+    border: 2px solid var(--color-accent);
+} */
+.about{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.about .text{
+    max-width: 50%;
+}
+.about .pfp img{
+    aspect-ratio: 1/1;
+   border-radius: 50%;
+   border: 5px solid var(--color-accent);
+   box-shadow: 2.6px 0px 10.4px var(--color-accent);
+   max-width: 400px;
+}
+
+/* Scale down image when text would take up less than half the screen */
+@media (max-width: 60em){
+    .about .pfp img{
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 48em){
+    .about{
+        flex-direction: column;
+        align-items: center;
+    }
+    .about .text{
+        max-width: 100%;
+    }
+    .about .pfp img{
+        max-width: 180px;
+    }
+}
+
+.about h2{
+    font-size: var(--fs-600);
+    margin-bottom: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-color: var(--color-accent);
+}
+
+
+
+.interest h2{
+    font-size: var(--fs-600);
+    margin-bottom: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-color: var(--color-accent);
+}
+
+.section{
+    background-color: var(--color-bg-variant);
+    padding: 2rem;
+    margin: 1rem;
+}
+
+.card-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: ;
+    gap: 20px;
+    margin: 1rem;
+}
+
+.card{
+    flex: 1;
+    background-color: var(--color-accent-desaturated);
+    color: var(--color-on-accent);
+    padding: 1rem;
+    min-width: 250px;
+}
+
+.card h2{
+    font-size: var(--fs-500);
+    margin-bottom: 1rem;
+}

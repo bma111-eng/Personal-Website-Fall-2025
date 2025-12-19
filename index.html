@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brian - About</title>
+    <link rel="stylesheet" href="style2.css">
+    <script src="https://kit.fontawesome.com/31149f6051.js" crossorigin="anonymous"></script>
+</head>
+<body>
+        <header class="header">
+            <h1>Brian Arata</h1>
+            <ul class="external-links toggle">
+                <li><a href="https://www.linkedin.com/in/brian-arata-610590208/" target="_blank"><i class="fa-brands fa-linkedin"></i></a></li>
+                <li><a href="https://github.com/bma111-eng" target="_blank"><i class="fa-brands fa-github"></i></a></li>
+                <li id="theme-toggle"><i class="fa-solid fa-sun"></i></li>
+            </ul>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="Resume.html">Resume</a></li>
+                <li><a href="Contact.html">Contact</a></li> 
+            </ul>
+        </nav>
+        
+        <div class="container">
+            <section class="hero">
+                <h2>Hi, my name is</h2>
+                <div class="name">Brian</div>
+                <h3>Student - Developer - Problem Solver</h3>
+                <p class="quick-about">Soon-to-be Rutgers graduate studying Information Technology and Informatics <br>with a minor in Cognitive Science, blending cybersecurity awareness with human-centered design.</p>
+                <button class="cta-button"><a href="Contact.html">Contact <i class="fa-solid fa-envelope"></i></a></button>
+                <button class="learn-more"><a href="#about">Learn More <i class="fa-solid fa-arrow-right"></i></a></button>
+            </section>
+
+            <section class="section about" id="about">
+                <div class="text">
+                    <h2>About Me</h2> 
+                    <p>I’m a student at Rutgers University-New Brunswick majoring in at Information Technology and Informatics. I’m passionate about making tech more efficient and accessible, and I’m currently seeking an IT internship where I can apply my skills, experience new fields in IT, and continue growing as a technology professional.</p>  
+                </div>
+                <div class="pfp">
+                    <img src="Images/profilepic.png" alt="Profile Picture">
+                </div>
+            </section>
+
+            <section class="section interest">
+                <h2>My Interests</h2>
+                <p>I'm passionate about exploring the ever-evolving world of technology, from web development to the fast-paced field of cybersecurity. I love experimenting with new tools and innovations that push the boundaries of what's possible online. Outside the digital realm, you'll probably find me hiking a new trail, snowboarding in the winter, climbing whenever I can, or diving into a good video game. I'm driven by curiosity, creativity, and the excitement of learning something new every day.</p>
+                <div class="card-container">
+                    <div class="card">
+                        <img src="Images/webDevStack.png" alt="Three stacked blocks showing JS, HTML, and CSS, conveying web design themes.">
+                        <h3>Web Development</h3>
+                        <p>Building innovative web applications and experimenting with new tools and frameworks.</p>
+                    </div>
+                    <div class="card">
+                        <img src="Images/cyberSec.jpg" alt="A laptop with a lock icon on the screen is centered on a world map, symbolizing global online security and data protection">
+                        <h3>Cybersecurity</h3>
+                        <p>Exploring the fast-paced world of cybersecurity and network security practices.</p>
+                    </div>
+                    <div class="card">
+                        <img src="Images/killington.JPG" alt="A group of six people in winter gear stand on a snowy mountaintop with a panoramic view of snow-covered hills in the background at Killington Mountain, Vermont.">
+                        <h3>Snowboarding</h3>
+                        <p>Trips to any mountain on the East coast that actually has snow</p>
+                    </div>
+                    <div class="card">
+                        <img src="Images/rockclimbing.jpg" alt="A climber in a white tank top ascends a large, rugged rock face in a wooded area. A spotter stands nearby with a crash pad on the ground.">
+                        <h3>Climbing</h3>
+                        <p>For someone that loves hiking and climbing I have an irrational fear of heights so you'll catch me indoor and outdoor bouldering rather than any top-roping.</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>&copy; 2025 Brian Arata</p>
+            </footer>
+        </div>
+    
+    <script>
+    (function(){
+        const toggle = document.getElementById('theme-toggle');
+        if(!toggle) return;
+        const root = document.documentElement;
+        const key = 'prefers-theme';
+
+        function applyTheme(theme){
+            if(theme === 'light') root.setAttribute('data-theme','light');
+            else root.removeAttribute('data-theme');
+            const icon = toggle.querySelector('i');
+            if(icon){
+                icon.classList.toggle('fa-sun', theme !== 'light');
+                icon.classList.toggle('fa-moon', theme === 'light');
+            }
+        }
+
+        // initialize from localStorage or system preference
+        let stored = localStorage.getItem(key);
+        if(!stored){
+            stored = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        applyTheme(stored);
+
+        function toggleTheme(){
+            const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            const next = current === 'light' ? 'dark' : 'light';
+            localStorage.setItem(key, next);
+            applyTheme(next);
+        }
+
+        toggle.addEventListener('click', toggleTheme);
+        toggle.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTheme(); }});
+        toggle.setAttribute('tabindex', '0');
+        toggle.setAttribute('role', 'button');
+        toggle.setAttribute('aria-label', 'Toggle color theme');
+    })();
+    </script>
+
+</body>
+</html>
